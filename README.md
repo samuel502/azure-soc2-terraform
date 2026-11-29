@@ -4,6 +4,14 @@ I'm building a small Azure environment entirely in Terraform and checking it aga
 
 This is SOC 2-*aligned*, not SOC 2 *compliant*. A SOC 2 report is something a CPA firm issues to a company after an audit. This project shows that I can build the technical controls behind it and check them.
 
+## Why this is a GRC project
+
+SOC 2 audits check whether a company's controls are designed well and actually work. Most of those controls live in cloud settings, so this project works the way a GRC team would:
+
+- **Governance:** rules are enforced by the platform, not by memory. Every change goes through code and a reviewed `terraform plan`, and an Azure Policy limits which regions can be used.
+- **Risk:** Prowler scans the environment against the SOC 2 criteria and shows where the gaps are.
+- **Compliance:** each control in the code is mapped to a SOC 2 criterion, and the scan reports serve as evidence before and after the fixes.
+
 ## What's built so far
 
 | Resource | Name | Purpose |
@@ -57,6 +65,8 @@ When you're done, `terraform destroy` removes everything.
 - [ ] Log Analytics workspace, with the Azure Activity Log sent to it (audit logging)
 - [ ] First Prowler scan against `soc2_azure` (the BEFORE report)
 - [ ] Fix the failed checks in Terraform, then scan again (the AFTER report)
+- [ ] Control matrix: each control, its SOC 2 criterion, how it's tested, result
+- [ ] Findings register: each failed check with a risk rating, the fix and its status
 - [ ] Restrict network access to the storage account
 - [ ] GitHub Actions workflow that runs Checkov on every push
 - [ ] Second scan against ISO 27001 or the CIS Azure benchmark
